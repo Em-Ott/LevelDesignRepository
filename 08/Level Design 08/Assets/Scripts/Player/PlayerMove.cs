@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,6 +13,10 @@ public class PlayerMove : MonoBehaviour
     private Vector2 _movementInput = Vector2.zero;
     private bool _allowMove = true;
 
+    public bool _oppositeDir = false;
+    public Transform Target { get; set; }
+    public float Step { get; set; }
+
     void Awake()
     {
         _movementAction = InputSystem.actions.FindAction("Move");
@@ -25,11 +30,30 @@ public class PlayerMove : MonoBehaviour
     void FixedUpdate()
     {
         if (!_allowMove) { return; }
+        if (_oppositeDir)
+        {
+            Lerp();
+        }
+
         Vector3 forwardMovement = _playerTransform.forward * _movementInput.y * _moveSpeed;
         Vector3 rightMovement = _playerTransform.right * _movementInput.x * _moveSpeed;
         _rigidBody.linearVelocity = forwardMovement + rightMovement;
     }
 
+    public void Lerp()
+    {
+        _rigidBody.position = Vector3.Lerp(_rigidBody.position, Target.position, Step * Time.deltaTime);
+
+        float sqrDistance = (_rigidBody.position - Target.position).sqrMagnitude;
+
+        if (sqrDistance <= 0.5f)
+        {
+            _rigidBody.position = Target.position;
+            _oppositeDir = false;
+            Debug.Log("[PlayerMove] - opposite direction is false now");
+            return;
+        }
+    }
     public void AllowMove(bool allowed)
     {
         _allowMove = allowed;
