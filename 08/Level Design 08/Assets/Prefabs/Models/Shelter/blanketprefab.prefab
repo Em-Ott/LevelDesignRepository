@@ -50,10 +50,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f5a24ddf8985b1d4087a0f11ce26098c, type: 3}
       propertyPath: m_Name
-      value: blanket
+      value: blanketprefab
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: -8700617353114198275, guid: f5a24ddf8985b1d4087a0f11ce26098c, type: 3}
+    - {fileID: 65702495048144492, guid: f5a24ddf8985b1d4087a0f11ce26098c, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f5a24ddf8985b1d4087a0f11ce26098c, type: 3}
