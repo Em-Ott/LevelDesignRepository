@@ -170,9 +170,17 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -0.067
       objectReference: {fileID: 0}
+    - target: {fileID: -4683669308469848369, guid: c7a583a6f8e3f3e43aa4093dddc2a6fb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9466876c2f3709747a11455529ba6556, type: 2}
     - target: {fileID: 919132149155446097, guid: c7a583a6f8e3f3e43aa4093dddc2a6fb, type: 3}
       propertyPath: m_Name
       value: uppertallleftcabinet
+      objectReference: {fileID: 0}
+    - target: {fileID: 4083501151425157549, guid: c7a583a6f8e3f3e43aa4093dddc2a6fb, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 221.1658
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

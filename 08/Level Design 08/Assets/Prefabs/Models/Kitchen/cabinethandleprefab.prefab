@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4683669308469848369, guid: 3abe048b414981e4ba697b932b72f4c9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 84751bc05d6b59442a5bcb831ec2ea48, type: 2}
     - target: {fileID: 919132149155446097, guid: 3abe048b414981e4ba697b932b72f4c9, type: 3}
       propertyPath: m_Name
       value: cabinethandleprefab
