@@ -148275,6 +148275,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: bowlprefab (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 6609367577268550530, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 119.64
+      objectReference: {fileID: 0}
+    - target: {fileID: 6609367577268550530, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 120.79606
+      objectReference: {fileID: 0}
+    - target: {fileID: 6609367577268550530, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 29.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6609367577268550530, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 6609367577268550530, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8290466940860430133, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5dcf6ae5d39398344a5b2891b528493c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

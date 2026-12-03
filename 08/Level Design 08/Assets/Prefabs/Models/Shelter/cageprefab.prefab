@@ -54,12 +54,24 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ac1fd436847a6ed40b8a322390dfca35, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 270
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ac1fd436847a6ed40b8a322390dfca35, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -5102099864186904686, guid: ac1fd436847a6ed40b8a322390dfca35, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 753601b8e3a61c04d8b028bee81b601e, type: 2}
+    - target: {fileID: -4683669308469848369, guid: ac1fd436847a6ed40b8a322390dfca35, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ae8bae4098e568d439645cc9d0cb9271, type: 2}
+    - target: {fileID: -1035551709420133742, guid: ac1fd436847a6ed40b8a322390dfca35, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a88b0664c5511794480592d6b18b24ee, type: 2}
     - target: {fileID: -516098083770646512, guid: ac1fd436847a6ed40b8a322390dfca35, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -68,6 +80,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: cageprefab
       objectReference: {fileID: 0}
+    - target: {fileID: 1972221354366279215, guid: ac1fd436847a6ed40b8a322390dfca35, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 753601b8e3a61c04d8b028bee81b601e, type: 2}
+    - target: {fileID: 8922582025175083888, guid: ac1fd436847a6ed40b8a322390dfca35, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 753601b8e3a61c04d8b028bee81b601e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -8700617353114198275, guid: ac1fd436847a6ed40b8a322390dfca35, type: 3}
