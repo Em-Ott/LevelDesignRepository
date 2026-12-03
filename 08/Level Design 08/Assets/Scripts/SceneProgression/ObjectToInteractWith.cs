@@ -9,7 +9,7 @@ public class ObjectToInteractWith : MonoBehaviour
     private SceneProgression Progressor;
     private bool AbleToInteract;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void Start()
     {
         Progressor = GameObject.FindGameObjectWithTag("SceneProgressor").GetComponent<SceneProgression>();
         Progressor.TargetObjects = this;
