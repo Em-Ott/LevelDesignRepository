@@ -25,6 +25,7 @@ public class PlayerMove : MonoBehaviour
         _rigidBody = GetComponentInChildren<Rigidbody>();
         if (!_rigidBody) { Debug.Log("Please attach a rigidbody to player."); }
         _playerTransform = _rigidBody.transform;
+        GetComponent<PlayerAge>().OnChangeAgeForSpeed += ChangeSpeed;
     }
 
     void FixedUpdate()
@@ -74,5 +75,10 @@ public class PlayerMove : MonoBehaviour
         {
             _movementInput = Vector2.zero;
         }
+    }
+
+    private void ChangeSpeed(float speed)
+    {
+        _moveSpeed = speed;
     }
 }

@@ -87131,50 +87131,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1003227067}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1004941007
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1004941009}
-  - component: {fileID: 1004941008}
-  m_Layer: 0
-  m_Name: CatAge
-  m_TagString: AgeTracker
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1004941008
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1004941007}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45274737def95441293ecfc64c37ec28, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAge
---- !u!4 &1004941009
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1004941007}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.47785, y: -0.14543, z: 0.27082}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1011453267
 GameObject:
   m_ObjectHideFlags: 0
@@ -172983,7 +172939,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34c151a29be8e164c9f15b521fef7cc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
-  _moveSpeed: 1
+  _moveSpeed: 4
   _oppositeDir: 0
 --- !u!114 &326533171213640051
 MonoBehaviour:
@@ -173096,8 +173052,8 @@ Transform:
   m_GameObject: {fileID: 5392086678251565131}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.71, y: 0.3500061, z: -4.97}
-  m_LocalScale: {x: 1, y: 0.5, z: 1.5}
+  m_LocalPosition: {x: 1.85, y: 0.4, z: 1.06}
+  m_LocalScale: {x: 1, y: 0.8, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4027310146715427019}
@@ -173493,6 +173449,7 @@ GameObject:
   - component: {fileID: 7998954464714348108}
   - component: {fileID: 7998954464714348109}
   - component: {fileID: 7998954464714348110}
+  - component: {fileID: 7998954464714348111}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -173817,6 +173774,22 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &7998954464714348111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5392086678251565131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbbab690c978446acacda735592dcf57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WalkingSoundSFX
+  audioClips:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!114 &8006462857385486753
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -174001,6 +173974,5 @@ SceneRoots:
   - {fileID: 7401279626450136702}
   - {fileID: 771099536}
   - {fileID: 1326376843806736117}
-  - {fileID: 1004941009}
   - {fileID: 1795826388}
   - {fileID: 774444208}

@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: FullScreenPassRendererFeature
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.FullScreenPassRendererFeature
   m_Active: 1
-  injectionPoint: 600
+  injectionPoint: 550
   fetchColorBuffer: 1
-  requirements: 0
-  passMaterial: {fileID: 2100000, guid: fa38e8167daf04174a0ac4556345f6f1, type: 2}
+  requirements: 4
+  passMaterial: {fileID: 2100000, guid: f446e76ad22764ccb85a254910e60578, type: 2}
   passIndex: 0
   bindDepthStencilAttachment: 0
   m_Version: 1

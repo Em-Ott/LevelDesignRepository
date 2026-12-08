@@ -29,17 +29,17 @@ public class SceneProgression : MonoBehaviour
 {
     public GamePhases Phase { get; private set; }
     public PlayerAge CatAge { get; set; }
+    public GameObject PlayerObj { get; set; }
     public ObjectToInteractWith TargetObjects { get; set; }
     public ScreenBlink ScreenBlink;
-
-    [SerializeField] private GameObject PlayerObj;
-
+    public WalkingSoundSFX walkingSoundSFX;
 
     public void Start()
     {
         Phase = GamePhases.Title;
         ScreenBlink = GetComponent<ScreenBlink>();
         DontDestroyOnLoad(this.gameObject);
+        walkingSoundSFX = GetComponent<WalkingSoundSFX>();
     }
 
     public void Update()
@@ -95,53 +95,52 @@ public class SceneProgression : MonoBehaviour
     {
         switch (Phase)
         {
-            case GamePhases.Title:                      // Check the current GamePhase
-                Phase = GamePhases.InShelter;           // Change the current to the next corresponding phase
-                ToShelter();                            // Change the Scene
-                ScreenBlink.TriggerBlink();
+            case GamePhases.Title:                         // Check the current GamePhase
+                Phase = GamePhases.InShelter;              // Change the current to the next corresponding phase
+                ToShelter(); // Change the Scene
                 break;
             case GamePhases.InShelter:
                 Phase = GamePhases.Eat_First;
-                ToKitchen();
-                ScreenBlink.TriggerBlink();
+                ScreenBlink.TriggerBlink("Kitchen", this);
+                PlayerObj.GetComponent<PlayerMove>().enabled = true;
+                //  walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[0];
                 break;
             case GamePhases.Eat_First:
                 Phase = GamePhases.Play_First;
-                ToLivingRoom();
-                ScreenBlink.TriggerBlink();
+                ScreenBlink.TriggerBlink("Living Room", this);
+                // walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[1];
                 break;
             case GamePhases.Play_First:
                 Phase = GamePhases.Eat_Second;
                 CatAge.ChangeAge();
-                ToKitchen();
-                ScreenBlink.TriggerBlink();
+                ScreenBlink.TriggerBlink("Kitchen", this);
+                // walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[0];
                 break;
             case GamePhases.Eat_Second:
                 Phase = GamePhases.Play_Second;
-                ToLivingRoom();
-                ScreenBlink.TriggerBlink();
+                ScreenBlink.TriggerBlink("Living Room", this);
+                // walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[1];
                 break;
             case GamePhases.Play_Second:
                 Phase = GamePhases.Eat_Third;
                 CatAge.GetComponent<PlayerAge>().ChangeAge();
-                ToKitchen();
-                ScreenBlink.TriggerBlink();
+                ScreenBlink.TriggerBlink("Kitchen", this);
+                //  walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[0];
                 break;
             case GamePhases.Eat_Third:
                 Phase = GamePhases.Play_Third;
-                ToLivingRoom();
-                ScreenBlink.TriggerBlink();
+                ScreenBlink.TriggerBlink("Living Room", this);
+                // walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[1];
                 break;
             case GamePhases.Play_Third:
                 Phase = GamePhases.Death;
                 CatAge.GetComponent<PlayerAge>().ChangeAge();
-                ToKitchen();
-                ScreenBlink.TriggerBlink();
+                ScreenBlink.TriggerBlink("Kitchen", this);
+                // walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[0];
                 break;
             case GamePhases.Death:
                 Phase = GamePhases.End;
-                ToEnd();
-                ScreenBlink.TriggerBlink();
+                ScreenBlink.TriggerBlink("End", this);
                 break;
         }
 
