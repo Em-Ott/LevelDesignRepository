@@ -26,28 +26,22 @@ public class PlayerAge : MonoBehaviour
 
     public void ChangeAge()
     {
-        GameObject camera = GetComponentInChildren<Camera>().gameObject;
-        float addNewY = 0.5f;
         switch (Age)
         {
             case Age.None:
                 ChangeAge(Age.Kitten);
                 OnChangeAgeForSpeed.Invoke(4f);
-                camera.transform.position += new Vector3(0, addNewY, 0);
                 break;
             case Age.Kitten:
                 ChangeAge(Age.Adult);
                 OnChangeAgeForSpeed.Invoke(2.5f);
-                camera.transform.position += new Vector3(0, addNewY, 0);
                 break;
             case Age.Adult:
                 ChangeAge(Age.Sick);
                 OnChangeAgeForSpeed.Invoke(1.5f);
-                camera.transform.position += new Vector3(0, addNewY, 0);
                 break;
             case Age.Sick:
                 ChangeAge(Age.Dead);
-                OnChangeAgeForSpeed.Invoke(0f);
                 break;
             case Age.Dead:
                 Debug.Log($"[PlayerAge] - Cat died");
@@ -57,5 +51,43 @@ public class PlayerAge : MonoBehaviour
         Debug.Log($"[PlayerAge] - Age: {Age}");
 
     }
+
+    public void ChangeHeight(string scene)
+    {
+        switch (scene)
+        {
+            case "Kitchen":
+                switch (Age)
+                {
+                    case Age.Kitten:
+                        transform.localScale = new Vector3(0.25f, 0.1f, 0.3f);
+                        break;
+                    case Age.Adult:
+                        transform.localScale = new Vector3(2f, 2f, 2f);
+                        break;
+                    case Age.Sick:
+                        transform.localScale = new Vector3(2f, 2f, 2f);
+                        break;
+                    case Age.Dead:
+                        break;
+                }
+                break;
+            case "Living Room":
+                switch (Age)
+                {
+                    case Age.Kitten:
+                        transform.localScale = new Vector3(2f, 2f, 2f);
+                        break;
+                    case Age.Adult:
+                        transform.localScale = new Vector3(2f, 2f, 2f);
+                        break;
+                    case Age.Sick:
+                        transform.localScale = new Vector3(2f, 2f, 2f);
+                        break;
+                }
+                break;
+        }
+    }
+
 
 }

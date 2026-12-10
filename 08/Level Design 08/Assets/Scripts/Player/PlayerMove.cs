@@ -4,9 +4,17 @@ using UnityEngine.InputSystem;
 
 public class PlayerMove : MonoBehaviour
 {
-
     [SerializeField]
     private float _moveSpeed;
+
+    [Header("Proximity Slowdown")]
+    [SerializeField]
+    private Transform _slowTarget; //The owner
+    [SerializeField]
+    private float _slowRadius = 10f;
+    [SerializeField]
+    private float _minSpeed = 1f;
+
     private Rigidbody _rigidBody;
     private InputAction _movementAction;
     private Transform _playerTransform;
@@ -36,10 +44,36 @@ public class PlayerMove : MonoBehaviour
             Lerp();
         }
 
-        Vector3 forwardMovement = _playerTransform.forward * _movementInput.y * _moveSpeed;
-        Vector3 rightMovement = _playerTransform.right * _movementInput.x * _moveSpeed;
-        _rigidBody.linearVelocity = forwardMovement + rightMovement;
+        float effectiveSpeed = _moveSpeed;
+
+        // checking the movement direction first
+        Vector3 moveDir = (_playerTransform.forward * _movementInput.y) + (_playerTransform.right * _movementInput.x);
+
+        if (_slowTarget != null && _slowRadius > 0f && moveDir.sqrMagnitude > 0.001f)
+        {
+            Vector3 toTarget = _slowTarget.position - _playerTransform.position;
+            toTarget.y = 0f;
+
+            float distance = toTarget.magnitude;
+
+            if (distance < _slowRadius)
+            {
+                float towardFactor = Vector3.Dot(moveDir.normalized, toTarget.normalized); // > 0 means moving towards, <= 0 moving away
+
+                if (towardFactor > 0f)
+                {
+                    float t = Mathf.Clamp01(distance / _slowRadius);
+                    float clampedMinSpeed = Mathf.Min(_minSpeed, _moveSpeed);
+                    float slowedSpeed = Mathf.Lerp(clampedMinSpeed, _moveSpeed, t);
+
+                    effectiveSpeed = Mathf.Lerp(_moveSpeed, slowedSpeed, towardFactor);
+                }
+            }
+        }
+
+        _rigidBody.linearVelocity = moveDir * effectiveSpeed;
     }
+
 
     public void Lerp()
     {
@@ -55,6 +89,7 @@ public class PlayerMove : MonoBehaviour
             return;
         }
     }
+
     public void AllowMove(bool allowed)
     {
         _allowMove = allowed;
@@ -64,7 +99,6 @@ public class PlayerMove : MonoBehaviour
         }
     }
 
-    // Stores the latest movement input, velocity is applied relative to playerTransform in FixedUpdate
     public void HandleMovement(InputAction.CallbackContext movementInformation)
     {
         if (movementInformation.performed)
@@ -80,5 +114,25 @@ public class PlayerMove : MonoBehaviour
     private void ChangeSpeed(float speed)
     {
         _moveSpeed = speed;
+    }
+
+    public void SetSlowTarget(Transform newTarget)
+    {
+        _slowTarget = newTarget;
+
+        if (GetComponent<PlayerAge>().Age != Age.Kitten)
+        {
+            _slowTarget = null;
+        }
+    }
+
+
+    void OnDrawGizmosSelected()
+    {
+        if (_slowTarget != null)
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(_slowTarget.position, _slowRadius);
+        }
     }
 }
