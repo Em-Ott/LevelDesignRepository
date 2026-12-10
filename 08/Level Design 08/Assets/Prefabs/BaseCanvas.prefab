@@ -490,8 +490,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -109.57013, y: -173.99998}
-  m_SizeDelta: {x: -390.86026, y: -457.19998}
+  m_AnchoredPosition: {x: 187.49011, y: -236.04999}
+  m_SizeDelta: {x: -1322, y: -1324}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8158264518202754362
 CanvasRenderer:
@@ -523,8 +523,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: E
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1189b93408e4dde49a6b1e467c94b6a2, type: 2}
+  m_sharedMaterial: {fileID: 512557796178448416, guid: 1189b93408e4dde49a6b1e467c94b6a2, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -548,8 +548,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
