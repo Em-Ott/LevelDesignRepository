@@ -20,7 +20,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8827930634158562457
 Transform:
   m_ObjectHideFlags: 0
@@ -477,8 +477,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 8942be7e65193e740b43e20bc856f92f, type: 2}
+    - target: {fileID: 8416272007918961125, guid: b0ffbf8ef982b5e4ca80b1bdc916c1ef, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: -8700617353114198275, guid: b0ffbf8ef982b5e4ca80b1bdc916c1ef, type: 3}
+    - {fileID: 65702495048144492, guid: b0ffbf8ef982b5e4ca80b1bdc916c1ef, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: b0ffbf8ef982b5e4ca80b1bdc916c1ef, type: 3}
       insertIndex: -1
