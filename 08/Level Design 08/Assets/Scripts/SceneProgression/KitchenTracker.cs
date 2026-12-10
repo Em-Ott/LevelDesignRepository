@@ -36,24 +36,28 @@ public class KitchenTracker : MonoBehaviour
                 FirstEat.SetActive(true);
                 SecondEat.SetActive(false);
                 ThirdEat.SetActive(false);
+                DeathScene.SetActive(false);
                 SceneProgression.ChangePlayerPos(PlayerPositions[0]);
                 break;
             case GamePhases.Eat_Second:
                 FirstEat.SetActive(false);
                 SecondEat.SetActive(true);
                 ThirdEat.SetActive(false);
+                DeathScene.SetActive(false);
                 SceneProgression.ChangePlayerPos(PlayerPositions[1]);
                 break;
             case GamePhases.Eat_Third:
                 FirstEat.SetActive(false);
                 SecondEat.SetActive(false);
                 ThirdEat.SetActive(true);
+                DeathScene.SetActive(false);
                 SceneProgression.ChangePlayerPos(PlayerPositions[2]);
                 break;
             case GamePhases.Death:
                 FirstEat.SetActive(false);
                 SecondEat.SetActive(false);
                 ThirdEat.SetActive(false);
+                DeathScene.SetActive(true);
                 SceneProgression.ChangePlayerPos(PlayerPositions[3]);
                 break;
         }

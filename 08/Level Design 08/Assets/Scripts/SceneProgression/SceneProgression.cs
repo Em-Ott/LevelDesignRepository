@@ -143,7 +143,7 @@ public class SceneProgression : MonoBehaviour
                 CatAge.GetComponent<PlayerAge>().ChangeAge();
                 ScreenBlink.TriggerBlink("Kitchen", this);
                 CatAge.ChangeHeight("Kitchen");
-                walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[0];
+                PlayerObj.GetComponent<PlayerMove>().AllowMove(false);
                 break;
             case GamePhases.Death:
                 Phase = GamePhases.End;

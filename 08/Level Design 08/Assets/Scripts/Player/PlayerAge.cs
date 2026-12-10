@@ -60,13 +60,13 @@ public class PlayerAge : MonoBehaviour
                 switch (Age)
                 {
                     case Age.Kitten:
-                        transform.localScale = new Vector3(0.25f, 0.1f, 0.3f);
+                        transform.localScale = new Vector3(0.25f, 0.1f, 0.6f);
                         break;
                     case Age.Adult:
-                        transform.localScale = new Vector3(2f, 2f, 2f);
+                        transform.localScale = new Vector3(0.5f, 0.25f, 1.2f);
                         break;
                     case Age.Sick:
-                        transform.localScale = new Vector3(2f, 2f, 2f);
+                        transform.localScale = new Vector3(0.35f, 0.20f, 0.84f);
                         break;
                     case Age.Dead:
                         break;
@@ -76,13 +76,13 @@ public class PlayerAge : MonoBehaviour
                 switch (Age)
                 {
                     case Age.Kitten:
-                        transform.localScale = new Vector3(2f, 2f, 2f);
+                        transform.localScale = new Vector3(0.25f, 0.1f, 0.6f);
                         break;
                     case Age.Adult:
-                        transform.localScale = new Vector3(2f, 2f, 2f);
+                        transform.localScale = new Vector3(0.75f, 0.3f, 1.8f);
                         break;
                     case Age.Sick:
-                        transform.localScale = new Vector3(2f, 2f, 2f);
+                        transform.localScale = new Vector3(0.35f, 0.20f, 0.84f);
                         break;
                 }
                 break;

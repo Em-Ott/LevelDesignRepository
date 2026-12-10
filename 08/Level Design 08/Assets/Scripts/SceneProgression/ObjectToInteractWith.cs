@@ -11,10 +11,15 @@ public class ObjectToInteractWith : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void Start()
     {
+        Key_Interact.SetActive(false);
         Progressor = GameObject.FindGameObjectWithTag("SceneProgressor").GetComponent<SceneProgression>();
         Progressor.TargetObjects = this;
         AbleToInteract = false;
         if (CanEatThisItem)
+        {
+            Key_Interact.GetComponent<TMP_Text>().text = "E";
+        }
+        else
         {
             Key_Interact.GetComponent<TMP_Text>().text = "C";
         }
