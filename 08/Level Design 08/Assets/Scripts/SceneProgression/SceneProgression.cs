@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using System.Threading.Tasks;
+using System.Collections;
 
 
 /// <summary>
@@ -74,7 +75,7 @@ public class SceneProgression : MonoBehaviour
 
     public async Task WaitForContentWarning()
     {
-        if (!ContentWarningScreen) 
+        if (!ContentWarningScreen)
         {
             ChangePhase();
             return;
@@ -90,10 +91,16 @@ public class SceneProgression : MonoBehaviour
         ChangePhase();
     }
 
-
     public void ToShelter()
     {
         LoadSceneByName("Shelter");
+        StartCoroutine(ToMoveToKitchen());
+    }
+
+    private IEnumerator ToMoveToKitchen()
+    {
+        yield return new WaitForSeconds(4f);
+        ChangePhase();
     }
 
     public void ToLivingRoom()
