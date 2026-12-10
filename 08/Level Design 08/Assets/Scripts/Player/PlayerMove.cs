@@ -52,6 +52,9 @@ public class PlayerMove : MonoBehaviour
     private bool _isPreparingJump;
     private Vector3 _defaultCameraLocalPos;
     private Vector3 _kittenAirVelocity = Vector3.zero;
+    private bool _isKittenJumping = false;
+    private float _kittenJumpStartTime = 0f;
+
 
     public bool _oppositeDir = false;
     public Transform Target { get; set; }
@@ -124,10 +127,11 @@ public class PlayerMove : MonoBehaviour
         Vector3 horizontalVelocity = moveDir * effectiveSpeed;
 
         // If jumping, keep going in that trajectory
-        if (_kittenAirVelocity.sqrMagnitude > 0.01f)
+        if (_isKittenJumping)
         {
             horizontalVelocity = _kittenAirVelocity;
         }
+
 
         _rigidBody.linearVelocity = new Vector3(
             horizontalVelocity.x,
@@ -141,12 +145,13 @@ public class PlayerMove : MonoBehaviour
         Vector3 checkPos = _playerTransform.position + Vector3.down * _groundCheckOffset;
         _isGrounded = Physics.CheckSphere(checkPos, _groundCheckRadius, _groundLayer);
 
-        // reset its vector to make sure it won't clip through the ground
-        if (_isGrounded && _rigidBody.linearVelocity.y <= 0.05f)
+        if (_isKittenJumping && Time.time > _kittenJumpStartTime + 0.15f && _isGrounded && _rigidBody.linearVelocity.y <= 0.05f)
         {
+            _isKittenJumping = false;
             _kittenAirVelocity = Vector3.zero;
         }
     }
+
 
     private void HandleJump(InputAction.CallbackContext context)
     {
@@ -181,6 +186,8 @@ public class PlayerMove : MonoBehaviour
                 jumpForce = _kittenJumpForce;
                 Vector2 randomCircle = UnityEngine.Random.insideUnitCircle.normalized;
                 _kittenAirVelocity = new Vector3(randomCircle.x, 0f, randomCircle.y) * _kittenRandomPush;
+                _isKittenJumping = true;
+                _kittenJumpStartTime = Time.time;
                 break;
 
             case Age.Adult:
@@ -273,4 +280,25 @@ public class PlayerMove : MonoBehaviour
         Gizmos.color = _isGrounded ? Color.green : Color.red;
         Gizmos.DrawWireSphere(origin.position + Vector3.down * _groundCheckOffset, _groundCheckRadius);
     }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (!_isKittenJumping) { return; }
+
+        bool hitNonGround = ((1 << collision.gameObject.layer) & _groundLayer) == 0;
+
+        if (hitNonGround)
+        {
+            foreach (ContactPoint contact in collision.contacts)
+            {
+                if (contact.normal.y < 0.5f)
+                {
+                    _isKittenJumping = false;
+                    _kittenAirVelocity = Vector3.zero;
+                    break;
+                }
+            }
+        }
+    }
+
 }

@@ -61,9 +61,11 @@ public class PlayerAge : MonoBehaviour
                 {
                     case Age.Kitten:
                         transform.localScale = new Vector3(0.25f, 0.1f, 0.6f);
+                        gameObject.GetComponentInChildren<CapsuleCollider>().radius = 1.35f;
                         break;
                     case Age.Adult:
                         transform.localScale = new Vector3(0.5f, 0.25f, 1.2f);
+                        gameObject.GetComponentInChildren<CapsuleCollider>().radius = 0.75f;
                         break;
                     case Age.Sick:
                         transform.localScale = new Vector3(0.35f, 0.20f, 0.84f);
