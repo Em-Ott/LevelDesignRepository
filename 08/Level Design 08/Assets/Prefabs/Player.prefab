@@ -396,6 +396,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45274737def95441293ecfc64c37ec28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAge
+  rig: {fileID: 8225222456827004636}
 --- !u!114 &8876282235961917877
 MonoBehaviour:
   m_ObjectHideFlags: 0

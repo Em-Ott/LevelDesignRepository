@@ -6,6 +6,7 @@ public class PlayerAge : MonoBehaviour
 {
     public Age Age { get; private set; }
     public event Action<float> OnChangeAgeForSpeed;
+    public Rigidbody rig;
     public void Start()
     {
         DontDestroyOnLoad(this.gameObject);
@@ -42,11 +43,11 @@ public class PlayerAge : MonoBehaviour
                 break;
             case Age.Sick:
                 ChangeAge(Age.Dead);
+                rig.useGravity = false;
+                rig.linearVelocity = new Vector3(0, 0, 0);
                 break;
             case Age.Dead:
                 Debug.Log($"[PlayerAge] - Cat died");
-                Rigidbody rig = GetComponent<Rigidbody>();
-                rig.useGravity = false;
                 break;
         }
 
