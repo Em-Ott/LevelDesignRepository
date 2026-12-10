@@ -22,15 +22,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 499b2443dfef6d541a2e1d0fd4cf2b9c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.41
+      value: 3.95775
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 499b2443dfef6d541a2e1d0fd4cf2b9c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.01
+      value: 3.0335474
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 499b2443dfef6d541a2e1d0fd4cf2b9c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5.1
+      value: 3.7860937
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 499b2443dfef6d541a2e1d0fd4cf2b9c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -68,6 +68,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: CatFood
       objectReference: {fileID: 0}
+    - target: {fileID: 7071182760956848314, guid: 499b2443dfef6d541a2e1d0fd4cf2b9c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 84751bc05d6b59442a5bcb831ec2ea48, type: 2}
+    - target: {fileID: 7202271454713460447, guid: 499b2443dfef6d541a2e1d0fd4cf2b9c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 84751bc05d6b59442a5bcb831ec2ea48, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -6733177361254619370, guid: 499b2443dfef6d541a2e1d0fd4cf2b9c, type: 3}
