@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using System.Threading.Tasks;
 
 
 /// <summary>
@@ -31,6 +32,7 @@ public class SceneProgression : MonoBehaviour
     public PlayerAge CatAge { get; set; }
     public GameObject PlayerObj { get; set; }
     public ObjectToInteractWith TargetObjects { get; set; }
+    public GameObject ContentWarningScreen;
     public ScreenBlink ScreenBlink;
     public WalkingSoundSFX walkingSoundSFX;
 
@@ -63,6 +65,29 @@ public class SceneProgression : MonoBehaviour
         }
 
         Debug.Log($"[SceneProgression] - PlayerObj null?: {PlayerObj == null}");
+    }
+
+    public void ShowContentWarning()
+    {
+        _ = WaitForContentWarning();
+    }
+
+    public async Task WaitForContentWarning()
+    {
+        if (!ContentWarningScreen) 
+        {
+            ChangePhase();
+            return;
+        }
+
+        ContentWarningScreen.SetActive(true);
+        float time = 0f;
+        while (time < 1f)
+        {
+            await Awaitable.WaitForSecondsAsync(0.01f);
+            time += 0.01f;
+        }
+        ChangePhase();
     }
 
 
