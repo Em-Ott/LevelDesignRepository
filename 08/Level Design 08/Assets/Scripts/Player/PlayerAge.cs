@@ -12,6 +12,7 @@ public class PlayerAge : MonoBehaviour
         GameObject sceneObj = GameObject.FindGameObjectWithTag("SceneProgressor");
         sceneObj.GetComponent<SceneProgression>().CatAge = this;
         sceneObj.GetComponent<SceneProgression>().PlayerObj = this.gameObject;
+        sceneObj.GetComponent<SceneProgression>().walkingSoundSFX = GetComponent<WalkingSoundSFX>();
         this.gameObject.GetComponent<PlayerMove>().enabled = false;
         Age = Age.None;
         ChangeAge();

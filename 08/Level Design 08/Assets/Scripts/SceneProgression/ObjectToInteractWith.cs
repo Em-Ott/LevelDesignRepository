@@ -23,7 +23,7 @@ public class ObjectToInteractWith : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         // Check if the object entering the trigger has a specific tag
-        if (other.CompareTag("Player"))
+        if (other.transform.root.CompareTag("Player"))
         {
             Debug.Log("Player entered the trigger!");
             if (Key_Interact != null)
@@ -37,7 +37,7 @@ public class ObjectToInteractWith : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         // Check if the object entering the trigger has a specific tag
-        if (other.CompareTag("Player"))
+        if (other.transform.root.CompareTag("Player"))
         {
             Debug.Log("Player exited the trigger!");
             if (Key_Interact != null)
@@ -56,6 +56,7 @@ public class ObjectToInteractWith : MonoBehaviour
             {
                 if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
                 {
+                    Progressor.PlayerObj.GetComponent<CatNoisePicker>().Purr();
                     Progressor.ChangePhase();
                 }
             }
@@ -63,6 +64,7 @@ public class ObjectToInteractWith : MonoBehaviour
             {
                 if (Keyboard.current != null && Keyboard.current.cKey.wasPressedThisFrame)
                 {
+                    Progressor.PlayerObj.GetComponent<CatNoisePicker>().Purr();
                     Progressor.ChangePhase();
                 }
             }

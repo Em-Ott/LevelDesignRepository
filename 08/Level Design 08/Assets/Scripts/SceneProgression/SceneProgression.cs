@@ -103,40 +103,40 @@ public class SceneProgression : MonoBehaviour
                 Phase = GamePhases.Eat_First;
                 ScreenBlink.TriggerBlink("Kitchen", this);
                 PlayerObj.GetComponent<PlayerMove>().enabled = true;
-                //  walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[0];
+                walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[0];
                 break;
             case GamePhases.Eat_First:
                 Phase = GamePhases.Play_First;
                 ScreenBlink.TriggerBlink("Living Room", this);
-                // walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[1];
+                walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[1];
                 break;
             case GamePhases.Play_First:
                 Phase = GamePhases.Eat_Second;
                 CatAge.ChangeAge();
                 ScreenBlink.TriggerBlink("Kitchen", this);
-                // walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[0];
+                walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[0];
                 break;
             case GamePhases.Eat_Second:
                 Phase = GamePhases.Play_Second;
                 ScreenBlink.TriggerBlink("Living Room", this);
-                // walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[1];
+                walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[1];
                 break;
             case GamePhases.Play_Second:
                 Phase = GamePhases.Eat_Third;
                 CatAge.GetComponent<PlayerAge>().ChangeAge();
                 ScreenBlink.TriggerBlink("Kitchen", this);
-                //  walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[0];
+                walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[0];
                 break;
             case GamePhases.Eat_Third:
                 Phase = GamePhases.Play_Third;
                 ScreenBlink.TriggerBlink("Living Room", this);
-                // walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[1];
+                walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[1];
                 break;
             case GamePhases.Play_Third:
                 Phase = GamePhases.Death;
                 CatAge.GetComponent<PlayerAge>().ChangeAge();
                 ScreenBlink.TriggerBlink("Kitchen", this);
-                // walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[0];
+                walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[0];
                 break;
             case GamePhases.Death:
                 Phase = GamePhases.End;
