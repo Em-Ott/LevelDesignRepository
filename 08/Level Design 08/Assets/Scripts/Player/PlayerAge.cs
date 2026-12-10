@@ -45,6 +45,8 @@ public class PlayerAge : MonoBehaviour
                 break;
             case Age.Dead:
                 Debug.Log($"[PlayerAge] - Cat died");
+                Rigidbody rig = GetComponent<Rigidbody>();
+                rig.useGravity = false;
                 break;
         }
 

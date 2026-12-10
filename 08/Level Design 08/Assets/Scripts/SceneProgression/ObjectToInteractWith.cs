@@ -17,11 +17,11 @@ public class ObjectToInteractWith : MonoBehaviour
         AbleToInteract = false;
         if (CanEatThisItem)
         {
-            Key_Interact.GetComponent<TMP_Text>().text = "E";
+            Key_Interact.GetComponent<TMP_Text>().text = "Press E to Eat";
         }
         else
         {
-            Key_Interact.GetComponent<TMP_Text>().text = "C";
+            Key_Interact.GetComponent<TMP_Text>().text = "Press C to Catch";
         }
     }
 
