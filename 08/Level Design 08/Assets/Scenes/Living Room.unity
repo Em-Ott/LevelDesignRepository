@@ -97746,6 +97746,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4808554082841281994, guid: 7592853b6b7334b85918f4bf56fd1a12, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4808554082841281994, guid: 7592853b6b7334b85918f4bf56fd1a12, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -85.56987
+      objectReference: {fileID: 0}
+    - target: {fileID: 4808554082841281994, guid: 7592853b6b7334b85918f4bf56fd1a12, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 306
+      objectReference: {fileID: 0}
+    - target: {fileID: 4808554082841281994, guid: 7592853b6b7334b85918f4bf56fd1a12, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 42.785065
+      objectReference: {fileID: 0}
+    - target: {fileID: 4808554082841281994, guid: 7592853b6b7334b85918f4bf56fd1a12, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
