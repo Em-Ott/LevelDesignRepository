@@ -48,10 +48,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4683669308469848369, guid: ba8997600c7ed224fb91c321c26c56c0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d3df2936fcbd17846b7e0b51c8337789, type: 2}
+    - target: {fileID: -678588488315902003, guid: ba8997600c7ed224fb91c321c26c56c0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4016591578eca0e4c92c25fcc7d92626, type: 2}
     - target: {fileID: 919132149155446097, guid: ba8997600c7ed224fb91c321c26c56c0, type: 3}
       propertyPath: m_Name
       value: mouseprefab
       objectReference: {fileID: 0}
+    - target: {fileID: 2803436535603912181, guid: ba8997600c7ed224fb91c321c26c56c0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 27c9ec95034e0804ca818591d01ce7bb, type: 2}
+    - target: {fileID: 7202271454713460447, guid: ba8997600c7ed224fb91c321c26c56c0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4016591578eca0e4c92c25fcc7d92626, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -8700617353114198275, guid: ba8997600c7ed224fb91c321c26c56c0, type: 3}
