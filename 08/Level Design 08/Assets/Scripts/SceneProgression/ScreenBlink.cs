@@ -17,12 +17,12 @@ public class ScreenBlink : MonoBehaviour
     {
         blinkMaterial.SetFloat(BlinkProgressID, 0f);
         _passageOfTimeText = new Queue<string>();
-        _passageOfTimeText.Enqueue("3 days");
-        _passageOfTimeText.Enqueue("1 Month");
-        _passageOfTimeText.Enqueue("4 Years");
-        _passageOfTimeText.Enqueue("4 Years");
-        _passageOfTimeText.Enqueue("6 Years");
-        _passageOfTimeText.Enqueue("1 Year");
+        _passageOfTimeText.Enqueue("3 Days Later");
+        _passageOfTimeText.Enqueue("1 Month Later");
+        _passageOfTimeText.Enqueue("4 Years Later");
+        _passageOfTimeText.Enqueue("4 Years Later");
+        _passageOfTimeText.Enqueue("6 Years Later");
+        _passageOfTimeText.Enqueue("1 Year Later");
         _passageOfTimeText.Enqueue("Tomorrow");
 
         if (Text == null)
