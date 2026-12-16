@@ -8,6 +8,7 @@ public class WalkingSoundSFX : MonoBehaviour
     [SerializeField] private AudioSource _audioSource;
     [SerializeField] private float _minSpeed = 0.2f;
     private Rigidbody _rigidBody;
+    private float _lastGroundContact = float.NegativeInfinity;
 
     void Start()
     {
@@ -19,8 +20,11 @@ public class WalkingSoundSFX : MonoBehaviour
         Vector3 velocity = _rigidBody.linearVelocity;
         velocity.y = 0;
 
-        if (velocity.magnitude > _minSpeed && currentClip != null)
+        float speed = velocity.magnitude;
+        bool grounded = Time.fixedTime - _lastGroundContact <= Time.fixedDeltaTime * 2f;
+        if (grounded && speed > _minSpeed && currentClip != null)
         {
+            _audioSource.pitch = Mathf.Clamp(0.7f + speed * 0.12f, 0.78f, 1.2f);
             if (_audioSource.clip != currentClip)
             {
                 _audioSource.clip = currentClip;
@@ -34,6 +38,18 @@ public class WalkingSoundSFX : MonoBehaviour
         else if (_audioSource.isPlaying)
         {
             _audioSource.Pause();
+        }
+    }
+
+    private void OnCollisionStay(Collision collision)
+    {
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            if (collision.GetContact(i).normal.y > 0.5f)
+            {
+                _lastGroundContact = Time.fixedTime;
+                break;
+            }
         }
     }
 

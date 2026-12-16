@@ -217,9 +217,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WalkingSoundSFX
   audioClips:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 2b3b10fae89b4634a4a58e2360252f14, type: 3}
+  - {fileID: 8300000, guid: 19b683da9bc64188b8a40212a8aed6e4, type: 3}
+  - {fileID: 8300000, guid: f62638e7b35446468cef50a327f92fcb, type: 3}
   _audioSource: {fileID: 5507976265784072460}
   _minSpeed: 0.2
 --- !u!82 &5507976265784072460

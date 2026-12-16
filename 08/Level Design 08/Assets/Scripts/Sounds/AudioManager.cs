@@ -7,6 +7,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource _ambienceSource;
     [SerializeField] private AudioSource _extraSource; // birds, shelter lights
     [SerializeField] private AudioSource _musicSource;
+    [SerializeField] private AudioSource _stepsSource;
     [SerializeField] private float _fadeTime = 1f;
 
     [Header("Ambience")]
@@ -16,6 +17,10 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip _livingRoomAmbience;
     [SerializeField] private AudioClip _birds;
     [SerializeField] private AudioClip _whiteNoise;
+
+    [Header("Human Footsteps")]
+    [SerializeField] private AudioClip _shelterSteps;
+    [SerializeField] private AudioClip _kitchenSteps;
 
     [Header("Music")]
     [SerializeField] private AudioClip _tenseMusic;
@@ -41,16 +46,22 @@ public class AudioManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         StopAllCoroutines();
+        _stepsSource.Stop();
         Debug.Log($"[AudioManager] - {scene.name}, phase: {_sceneProgression.Phase}");
 
         switch (_sceneProgression.Phase)
         {
             case GamePhases.InShelter:
+                _stepsSource.clip = _shelterSteps;
+                _stepsSource.PlayDelayed(0.35f);
                 ChangeClip(_ambienceSource, _shelterAmbience, 0.8f);
                 ChangeClip(_extraSource, _shelterLights, 0.2f);
                 ChangeClip(_musicSource, null, 0f);
                 break;
             case GamePhases.Eat_First:
+                // Let the time card clear before the footsteps start.
+                _stepsSource.clip = _kitchenSteps;
+                _stepsSource.PlayDelayed(4f);
                 ChangeClip(_ambienceSource, _kitchenAmbience, 1f);
                 ChangeClip(_extraSource, _birds, 0.3f);
                 ChangeClip(_musicSource, _tenseMusic, 0.3f);
@@ -84,6 +95,14 @@ public class AudioManager : MonoBehaviour
                 StartCoroutine(FadeOutLater(_musicSource, _lastPlayMusicTime, _lastPlayFadeTime));
                 break;
             case GamePhases.Death:
+                // Fade the last purr under the blink so only white noise carries into the empty kitchen.
+                if (_sceneProgression.PlayerObj != null)
+                {
+                    foreach (AudioSource source in _sceneProgression.PlayerObj.GetComponents<AudioSource>())
+                    {
+                        ChangeClip(source, null, 0f);
+                    }
+                }
                 ChangeClip(_ambienceSource, _whiteNoise, 1f);
                 ChangeClip(_extraSource, null, 0f);
                 ChangeClip(_musicSource, null, 0f);
