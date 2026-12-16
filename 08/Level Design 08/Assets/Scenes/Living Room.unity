@@ -50710,6 +50710,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -8763835693746474800, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 65
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.578043
@@ -50815,9 +50819,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: c3e19445d4989624c9674d61bc67d5d0, type: 2}
     - target: {fileID: -2077998016231269042, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
+      propertyPath: m_ReceiveGI
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -2077998016231269042, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 36916b712628a634b92aa788bde90090, type: 2}
+    - target: {fileID: -1811525658649349669, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
+      propertyPath: m_ReceiveGI
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -1811525658649349669, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -50830,6 +50842,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c3e19445d4989624c9674d61bc67d5d0, type: 2}
+    - target: {fileID: -1055259247115102792, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
+      propertyPath: m_ReceiveGI
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -1055259247115102792, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -50854,9 +50870,25 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c3e19445d4989624c9674d61bc67d5d0, type: 2}
+    - target: {fileID: 861074993605060063, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 65
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
       propertyPath: m_Name
       value: scratched up cardboard box
+      objectReference: {fileID: 0}
+    - target: {fileID: 963124004988505252, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 65
+      objectReference: {fileID: 0}
+    - target: {fileID: 1188256223936568184, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 65
+      objectReference: {fileID: 0}
+    - target: {fileID: 1701301799562459933, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
+      propertyPath: m_ReceiveGI
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1701301799562459933, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -50870,6 +50902,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: a9b59a12c0a4f0a4590f29c96bf11ac4, type: 2}
+    - target: {fileID: 3498236112336705017, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 65
+      objectReference: {fileID: 0}
     - target: {fileID: 3925856764005114670, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -50918,6 +50954,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: a9b59a12c0a4f0a4590f29c96bf11ac4, type: 2}
+    - target: {fileID: 8844724485446821798, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
+      propertyPath: m_ReceiveGI
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8844724485446821798, guid: 9cc620954ca0b0444a722940399e9271, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -90769,7 +90809,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1853384320}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
