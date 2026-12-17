@@ -45,13 +45,12 @@ public class PlayerAge : MonoBehaviour
                 ChangeAge(Age.Dead);
                 rig.useGravity = false;
                 rig.linearVelocity = new Vector3(0, 0, 0);
+                GetComponent<PlayerMove>().AllowMove(false);
+                GetComponent<PlayerLookFPov>().AllowLook(false);
                 break;
             case Age.Dead:
-                Debug.Log($"[PlayerAge] - Cat died");
                 break;
         }
-
-        Debug.Log($"[PlayerAge] - Age: {Age}");
 
     }
 
@@ -72,6 +71,7 @@ public class PlayerAge : MonoBehaviour
                         break;
                     case Age.Sick:
                         transform.localScale = new Vector3(0.35f, 0.20f, 0.84f);
+                        gameObject.GetComponentInChildren<CapsuleCollider>().radius = 0.85f;
                         break;
                     case Age.Dead:
                         break;

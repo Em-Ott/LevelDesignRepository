@@ -137,6 +137,11 @@ public class CatNoisePicker : MonoBehaviour
 
     }
 
+    public void InPain()
+    {
+        PlayVoice(_kittenSounds[0]);
+    }
+
     void Update()
     {
         if (Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame)

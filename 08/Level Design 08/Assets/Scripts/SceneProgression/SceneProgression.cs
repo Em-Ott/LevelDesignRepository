@@ -36,6 +36,7 @@ public class SceneProgression : MonoBehaviour
     public GameObject ContentWarningScreen;
     public ScreenBlink ScreenBlink;
     public WalkingSoundSFX walkingSoundSFX;
+    [SerializeField] private float ShelterWait = 45;
 
     public void Start()
     {
@@ -63,6 +64,11 @@ public class SceneProgression : MonoBehaviour
         if (PlayerObj != null)
         {
             PlayerObj.transform.position = transform.position;
+        }
+
+        if (CatAge.Age == Age.Dead)
+        {
+            PlayerObj.transform.rotation = transform.rotation;
         }
 
         Debug.Log($"[SceneProgression] - PlayerObj null?: {PlayerObj == null}");
@@ -99,7 +105,7 @@ public class SceneProgression : MonoBehaviour
 
     private IEnumerator ToMoveToKitchen()
     {
-        yield return new WaitForSeconds(4f);
+        yield return new WaitForSeconds(ShelterWait);
         ChangePhase();
     }
 
@@ -137,6 +143,7 @@ public class SceneProgression : MonoBehaviour
                 PlayerObj.GetComponent<PlayerMove>().enabled = true;
                 CatAge.ChangeHeight("Kitchen");
                 walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[0];
+                PlayerObj.GetComponent<PlayerMove>()._sceneProgression = this;
                 break;
             case GamePhases.Eat_First:
                 Phase = GamePhases.Play_First;

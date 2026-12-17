@@ -148,6 +148,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 904785000}
   - {fileID: 6595531940244915457}
   - {fileID: 1293509915}
   - {fileID: 811564586}
@@ -9672,9 +9673,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 946000838981374746, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 654110015}
-    - targetCorrespondingSourceObject: {fileID: 946000838981374746, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 654110017}
   m_SourcePrefab: {fileID: 100100000, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
 --- !u!4 &654110013 stripped
@@ -9687,20 +9685,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 946000838981374746, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
   m_PrefabInstance: {fileID: 654110012}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &654110015
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 654110014}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6aeebc60212b4ba3aec00288167f166, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectToInteractWith
-  CanEatThisItem: 1
-  Key_Interact: {fileID: 1391002158}
 --- !u!136 &654110017
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -11584,6 +11568,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 904459935}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &904784999
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 904785000}
+  m_Layer: 0
+  m_Name: target
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &904785000
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904784999}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 6.30711, y: -0.30291, z: -2.54615}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 37888399}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &912713230
 GameObject:
   m_ObjectHideFlags: 0
@@ -19820,6 +19835,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectToInteractWith
   CanEatThisItem: 1
   Key_Interact: {fileID: 1391002158}
+  OwnerInTheWay: 0
 --- !u!65 &2014573617
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -27787,6 +27803,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 2.8451574
       objectReference: {fileID: 0}
+    - target: {fileID: 4598087839185668124, guid: e98f39b3e676347b9acda9257f36fd7a, type: 3}
+      propertyPath: Target
+      value: 
+      objectReference: {fileID: 904785000}
+    - target: {fileID: 4598087839185668124, guid: e98f39b3e676347b9acda9257f36fd7a, type: 3}
+      propertyPath: boxCollider
+      value: 
+      objectReference: {fileID: 6595531940244915460}
+    - target: {fileID: 4598087839185668124, guid: e98f39b3e676347b9acda9257f36fd7a, type: 3}
+      propertyPath: interactWith
+      value: 
+      objectReference: {fileID: 2014573616}
     - target: {fileID: 4607380195520251671, guid: e98f39b3e676347b9acda9257f36fd7a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 13.487225
@@ -28010,6 +28038,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 837505641208091785, guid: e98f39b3e676347b9acda9257f36fd7a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6595531940244915459}
+    - targetCorrespondingSourceObject: {fileID: 837505641208091785, guid: e98f39b3e676347b9acda9257f36fd7a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6595531940244915460}
   m_SourcePrefab: {fileID: 100100000, guid: e98f39b3e676347b9acda9257f36fd7a, type: 3}
 --- !u!4 &6595531940244915457 stripped
 Transform:
@@ -28033,6 +28064,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2864af30289a4f14bfd2790ad143337, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttachSlowTarget
+--- !u!65 &6595531940244915460
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6595531940244915458}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.77, y: 1.87, z: 3.71}
+  m_Center: {x: 0, y: 0, z: -0.00000023841858}
 --- !u!1001 &7424353136835199763
 PrefabInstance:
   m_ObjectHideFlags: 0

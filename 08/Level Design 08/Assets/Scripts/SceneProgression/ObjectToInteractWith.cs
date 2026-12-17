@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
+using System.Collections;
 
 public class ObjectToInteractWith : MonoBehaviour
 {
@@ -8,6 +9,8 @@ public class ObjectToInteractWith : MonoBehaviour
     [SerializeField] private GameObject Key_Interact;
     private SceneProgression Progressor;
     private bool AbleToInteract;
+    public bool OwnerInTheWay = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void Start()
     {
@@ -31,7 +34,7 @@ public class ObjectToInteractWith : MonoBehaviour
         if (other.transform.root.CompareTag("Player"))
         {
             Debug.Log("Player entered the trigger!");
-            if (Key_Interact != null)
+            if (Key_Interact != null && !OwnerInTheWay)
             {
                 Key_Interact.SetActive(true);
                 AbleToInteract = true;
@@ -62,7 +65,7 @@ public class ObjectToInteractWith : MonoBehaviour
                 if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
                 {
                     Progressor.PlayerObj.GetComponent<CatNoisePicker>().Purr();
-                    Progressor.ChangePhase();
+                    StartCoroutine(WaitThenChangePhase());
                 }
             }
             else
@@ -70,11 +73,18 @@ public class ObjectToInteractWith : MonoBehaviour
                 if (Keyboard.current != null && Keyboard.current.cKey.wasPressedThisFrame)
                 {
                     Progressor.PlayerObj.GetComponent<CatNoisePicker>().Purr();
-                    Progressor.ChangePhase();
+                    StartCoroutine(WaitThenChangePhase());
                 }
             }
 
         }
+
+    }
+
+    private IEnumerator WaitThenChangePhase()
+    {
+        yield return new WaitForSeconds(2);
+        Progressor.ChangePhase();
 
     }
 

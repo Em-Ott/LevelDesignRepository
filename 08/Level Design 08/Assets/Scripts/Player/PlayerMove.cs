@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -55,6 +54,13 @@ public class PlayerMove : MonoBehaviour
     private bool _isKittenJumping = false;
     private float _kittenJumpStartTime = 0f;
 
+    private bool _wasGrounded;
+    private Vector3 _wallNormal = Vector3.zero;
+    private CatNoisePicker _catNoisePicker;
+    private float _lastSickLandTime = -10f;
+    private const float SICK_LAND_COOLDOWN = 0.5f;
+    public SceneProgression _sceneProgression;
+
 
     public bool _oppositeDir = false;
     public Transform Target { get; set; }
@@ -89,7 +95,10 @@ public class PlayerMove : MonoBehaviour
 
         _playerAge = GetComponent<PlayerAge>();
         _playerAge.OnChangeAgeForSpeed += ChangeSpeed;
+        _catNoisePicker = GetComponent<CatNoisePicker>();
+
     }
+
 
     void FixedUpdate()
     {
@@ -104,6 +113,11 @@ public class PlayerMove : MonoBehaviour
         float effectiveSpeed = _moveSpeed;
         Vector3 moveDir = (_playerTransform.forward * _movementInput.y) + (_playerTransform.right * _movementInput.x);
         moveDir.y = 0f;
+
+        if (_wallNormal != Vector3.zero && Vector3.Dot(moveDir, _wallNormal) < 0f)
+        {
+            moveDir = Vector3.ProjectOnPlane(moveDir, _wallNormal);
+        }
 
         if (_slowTarget != null && _slowRadius > 0f && moveDir.sqrMagnitude > 0.001f)
         {
@@ -126,18 +140,18 @@ public class PlayerMove : MonoBehaviour
 
         Vector3 horizontalVelocity = moveDir * effectiveSpeed;
 
-        // If jumping, keep going in that trajectory
         if (_isKittenJumping)
         {
             horizontalVelocity = _kittenAirVelocity;
         }
-
 
         _rigidBody.linearVelocity = new Vector3(
             horizontalVelocity.x,
             _rigidBody.linearVelocity.y,
             horizontalVelocity.z
         );
+
+        _wallNormal = Vector3.zero;
     }
 
     private void CheckGrounded()
@@ -145,13 +159,58 @@ public class PlayerMove : MonoBehaviour
         Vector3 checkPos = _playerTransform.position + Vector3.down * _groundCheckOffset;
         _isGrounded = Physics.CheckSphere(checkPos, _groundCheckRadius, _groundLayer);
 
+        // Only trigger if:
+        // 1. Just became grounded (!_wasGrounded && _isGrounded)
+        // 2. We are in scene play-third
+        // 3. Cat was actually falling or descending (_rigidBody.linearVelocity.y <= 0.1f)
+        // 4. Cooldown has passed so physics micro-bounces don't double-trigger
+        if (!_wasGrounded && _isGrounded && _sceneProgression.Phase == GamePhases.Play_Third)
+        {
+            if (_rigidBody.linearVelocity.y <= 0.1f && Time.time >= _lastSickLandTime + SICK_LAND_COOLDOWN)
+            {
+                _lastSickLandTime = Time.time;
+                OnSickLandedOnGround();
+            }
+        }
+
         if (_isKittenJumping && Time.time > _kittenJumpStartTime + 0.15f && _isGrounded && _rigidBody.linearVelocity.y <= 0.05f)
         {
             _isKittenJumping = false;
             _kittenAirVelocity = Vector3.zero;
         }
+
+        _wasGrounded = _isGrounded;
     }
 
+    private void OnSickLandedOnGround()
+    {
+        int rand = Random.Range(0, 3);
+        if (_catNoisePicker != null && rand == 2)
+        {
+            _catNoisePicker.InPain();
+        }
+    }
+
+
+    void OnCollisionStay(Collision collision)
+    {
+        foreach (ContactPoint contact in collision.contacts)
+        {
+            if (contact.normal.y < 0.5f)
+            {
+                _wallNormal = contact.normal;
+            }
+        }
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (_isKittenJumping && Time.time > _kittenJumpStartTime + 0.1f)
+        {
+            _isKittenJumping = false;
+            _kittenAirVelocity = Vector3.zero;
+        }
+    }
 
     private void HandleJump(InputAction.CallbackContext context)
     {
@@ -281,24 +340,5 @@ public class PlayerMove : MonoBehaviour
         Gizmos.DrawWireSphere(origin.position + Vector3.down * _groundCheckOffset, _groundCheckRadius);
     }
 
-    void OnCollisionEnter(Collision collision)
-    {
-        if (!_isKittenJumping) { return; }
-
-        bool hitNonGround = ((1 << collision.gameObject.layer) & _groundLayer) == 0;
-
-        if (hitNonGround)
-        {
-            foreach (ContactPoint contact in collision.contacts)
-            {
-                if (contact.normal.y < 0.5f)
-                {
-                    _isKittenJumping = false;
-                    _kittenAirVelocity = Vector3.zero;
-                    break;
-                }
-            }
-        }
-    }
 
 }
