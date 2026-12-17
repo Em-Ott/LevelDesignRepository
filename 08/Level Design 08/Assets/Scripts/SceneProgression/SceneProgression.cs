@@ -171,12 +171,10 @@ public class SceneProgression : MonoBehaviour
                 walkingSoundSFX.currentClip = walkingSoundSFX.audioClips[1];
                 break;
             case GamePhases.Play_Third:
-                Phase = GamePhases.Death;
-                CatAge.GetComponent<PlayerAge>().ChangeAge();
-                ScreenBlink.TriggerBlink("Kitchen", this);
-                CatAge.ChangeHeight("Kitchen");
-                PlayerObj.GetComponent<PlayerMove>().AllowMove(false);
-                break;
+                AudioManager audioManager = FindFirstObjectByType<AudioManager>();
+                if (audioManager != null && audioManager.TryPlayFarewell(EnterFinalKitchen)) return;
+                EnterFinalKitchen();
+                return;
             case GamePhases.Death:
                 Phase = GamePhases.End;
                 ScreenBlink.TriggerBlink("End", this);
@@ -184,5 +182,14 @@ public class SceneProgression : MonoBehaviour
         }
 
         Debug.Log($"[SceneProgression] - changed to {Phase}");
+    }
+
+    private void EnterFinalKitchen()
+    {
+        Phase = GamePhases.Death;
+        CatAge.ChangeAge();
+        ScreenBlink.TriggerBlink("Kitchen", this);
+        CatAge.ChangeHeight("Kitchen");
+        PlayerObj.GetComponent<PlayerMove>().AllowMove(false);
     }
 }

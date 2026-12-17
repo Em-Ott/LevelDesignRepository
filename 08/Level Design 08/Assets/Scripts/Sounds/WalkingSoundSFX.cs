@@ -8,11 +8,15 @@ public class WalkingSoundSFX : MonoBehaviour
     [SerializeField] private AudioSource _audioSource;
     [SerializeField] private float _minSpeed = 0.2f;
     private Rigidbody _rigidBody;
+    private PlayerAge _age;
+    private float _baseVolume;
     private float _lastGroundContact = float.NegativeInfinity;
 
     void Start()
     {
         _rigidBody = GetComponentInChildren<Rigidbody>();
+        _age = GetComponent<PlayerAge>();
+        _baseVolume = _audioSource.volume;
     }
 
     void Update()
@@ -24,6 +28,7 @@ public class WalkingSoundSFX : MonoBehaviour
         bool grounded = Time.fixedTime - _lastGroundContact <= Time.fixedDeltaTime * 2f;
         if (grounded && speed > _minSpeed && currentClip != null)
         {
+            _audioSource.volume = _baseVolume * (_age != null && _age.Age == Age.Sick ? 0.76f : 1f);
             _audioSource.pitch = Mathf.Clamp(0.7f + speed * 0.12f, 0.78f, 1.2f);
             if (_audioSource.clip != currentClip)
             {

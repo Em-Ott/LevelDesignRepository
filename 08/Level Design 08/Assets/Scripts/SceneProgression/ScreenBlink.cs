@@ -10,6 +10,7 @@ public class ScreenBlink : MonoBehaviour
     [SerializeField] private TMP_Text Text;
     [SerializeField] private float HoldDuration;
     private Queue<string> _passageOfTimeText;
+    public float OpenTime => HoldDuration + blinkDuration * 0.5f;
 
     private static readonly int BlinkProgressID = Shader.PropertyToID("_Blink_Amount");
 

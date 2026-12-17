@@ -615,6 +615,8 @@ MonoBehaviour:
   _kitchenAmbience: {fileID: 8300000, guid: d02316e991424bda973f537cb1b75284, type: 3}
   _livingRoomAmbience: {fileID: 8300000, guid: 3448f8f416804ca892d3dba8ed15aab6, type: 3}
   _birds: {fileID: 8300000, guid: bba070b4f7524dabb518896814052219, type: 3}
+  _dayBirds: 0.012
+  _distantBirds: 0.008
   _whiteNoise: {fileID: 8300000, guid: af5a0e82346e43a1936e49dea5300f59, type: 3}
   _shelterSteps: {fileID: 8300000, guid: 579d055926bb4620bac3284fcecb0f22, type: 3}
   _kitchenSteps: {fileID: 8300000, guid: fe8c45ea5b2c40f1998f4f9a88c9152e, type: 3}
@@ -623,6 +625,37 @@ MonoBehaviour:
   _peacefulMusic: {fileID: 8300000, guid: b73217c422f343eab1190c9d2912798b, type: 3}
   _lastPlayMusicTime: 8
   _lastPlayFadeTime: 6
+  _dialogue:
+    Shelter:
+    - Clip: {fileID: 8300000, guid: 0541d7ffec9248f98762ac0eff4fe234, type: 3}
+      Start: 7.55
+      IsVet: 1
+    - Clip: {fileID: 8300000, guid: 9f3b30a89eeb45538f3306f15c8f74ef, type: 3}
+      Start: 10.72
+      IsVet: 0
+    - Clip: {fileID: 8300000, guid: c924c54d1596498dad6b071e8ce96181, type: 3}
+      Start: 15.31
+      IsVet: 1
+    - Clip: {fileID: 8300000, guid: 3f36d6e7352640e4a3d912ae48b963d5, type: 3}
+      Start: 19.85
+      IsVet: 0
+    - Clip: {fileID: 8300000, guid: 1bf9933b4c5e4eeaa691a0c148a9af16, type: 3}
+      Start: 21.22
+      IsVet: 1
+    - Clip: {fileID: 8300000, guid: 1a7595db707646a7b9a14e74d8adcd09, type: 3}
+      Start: 23.05
+      IsVet: 0
+    - Clip: {fileID: 8300000, guid: ea16fb500e814b30b446a2538e52e4e7, type: 3}
+      Start: 27.03
+      IsVet: 1
+    - Clip: {fileID: 8300000, guid: 7018e5fb05094e1f890c44b8ee1d2d38, type: 3}
+      Start: 37.5
+      IsVet: 0
+    Invite: {fileID: 8300000, guid: f8166432cbbb401e9850b0c9f520b0a8, type: 3}
+    Reassure: {fileID: 8300000, guid: 659efa9d83ac4cce9db8a4d892a6ef0c, type: 3}
+    CallHome: {fileID: 8300000, guid: 53946dfd847c4aa5b453620cdafc2bcf, type: 3}
+    CallAlice: {fileID: 8300000, guid: 14782e162c014f979a4e95eff2241c1b, type: 3}
+    Farewell: {fileID: 8300000, guid: f88c5447437d4c7cb6a14a0dfdf70198, type: 3}
 --- !u!4 &67041352
 Transform:
   m_ObjectHideFlags: 0

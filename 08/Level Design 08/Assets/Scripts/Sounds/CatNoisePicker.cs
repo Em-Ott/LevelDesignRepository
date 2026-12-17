@@ -13,6 +13,18 @@ public class CatNoisePicker : MonoBehaviour
     [SerializeField] private AudioClip _kittenPurr;
     [SerializeField] private AudioClip _adultPurr;
     [SerializeField] private AudioClip _elderPurr;
+    [System.Serializable]
+    private struct ClipLevel
+    {
+        public AudioClip Clip;
+        [Range(-24f, 0f)] public float GainDb;
+        [Tooltip("Zero keeps the original bandwidth.")] public float LowPassHz;
+    }
+
+    [SerializeField] private ClipLevel[] _levels = System.Array.Empty<ClipLevel>();
+    private float _baseVolume;
+    private float _purrVolume;
+    private AudioLowPassFilter _hissFilter;
     [SerializeField] private PlayerAge _playerAge;
     private SceneProgression _sceneProgression;
 
@@ -28,6 +40,7 @@ public class CatNoisePicker : MonoBehaviour
             _audioSource = GetComponent<AudioSource>();
         }
 
+        _baseVolume = _audioSource.volume;
         _sceneProgression = GameObject.FindGameObjectWithTag("SceneProgressor").GetComponent<SceneProgression>();
     }
 
@@ -67,26 +80,57 @@ public class CatNoisePicker : MonoBehaviour
         switch (_playerAge.Age)
         {
             case Age.Kitten:
-                _audioSource.clip = _kittenPurr;
+                PlayVoice(_kittenPurr);
                 break;
             case Age.Adult:
-                _audioSource.clip = _adultPurr;
+                PlayVoice(_adultPurr);
                 break;
             case Age.Sick:
-                _audioSource.clip = _elderPurr;
+                PlayVoice(_elderPurr);
                 break;
         }
+    }
 
+    private void PlayVoice(AudioClip clip)
+    {
+        if (clip == null || _audioSource.mute) return;
+        float volume = _baseVolume;
+        if (_hissFilter != null) _hissFilter.enabled = false;
+        foreach (var level in _levels)
+        {
+            if (level.Clip != clip) continue;
+            volume *= Mathf.Pow(10f, level.GainDb / 20f);
+            if (level.LowPassHz > 0f && Application.platform != RuntimePlatform.WebGLPlayer)
+            {
+                if (_hissFilter == null) _hissFilter = _audioSource.gameObject.AddComponent<AudioLowPassFilter>();
+                _hissFilter.enabled = true;
+                _hissFilter.lowpassResonanceQ = 0.71f;
+                _hissFilter.cutoffFrequency = level.LowPassHz;
+            }
+            break;
+        }
+        _purrVolume = clip == _kittenPurr || clip == _adultPurr || clip == _elderPurr ? volume : 0f;
+        _audioSource.clip = clip;
+        _audioSource.volume = volume;
         _audioSource.Play();
-        Debug.Log($"[CatNoisePicker] - purr for age: {_playerAge.Age}");
+    }
+
+    private void LateUpdate()
+    {
+        if (_hissFilter != null && _hissFilter.enabled && !_audioSource.isPlaying) _hissFilter.enabled = false;
+        // Let the first breath carry across the blink without filling the entire time card.
+        if (_purrVolume <= 0f || !_audioSource.isPlaying) return;
+        float tail = Mathf.InverseLerp(0.75f, 2.65f, _audioSource.time);
+        float ceiling = Mathf.SmoothStep(_purrVolume, 0f, tail);
+        _audioSource.volume = Mathf.Min(_audioSource.volume, ceiling);
+        if (tail >= 1f) _audioSource.Stop();
     }
 
     private void PlayClip(bool clipsadded)
     {
         if (clipsadded)
         {
-            _audioSource.clip = ClipForAge();
-            _audioSource.Play();
+            PlayVoice(ClipForAge());
         }
 
         Debug.Log($"[CatNoisePicker] - clip was supposed to play for age: {_playerAge.Age}");
