@@ -68,7 +68,7 @@ public class SceneProgression : MonoBehaviour
 
         if (CatAge.Age == Age.Dead)
         {
-            PlayerObj.transform.rotation = transform.rotation;
+            PlayerObj.transform.localRotation = transform.rotation;
         }
 
         Debug.Log($"[SceneProgression] - PlayerObj null?: {PlayerObj == null}");
