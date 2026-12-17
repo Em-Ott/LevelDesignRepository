@@ -40,8 +40,6 @@ public class OwnerBehavior : MonoBehaviour
         Vector3 originalPosition = this.gameObject.transform.position;
         Vector3 newPosition = new Vector3(Target.position.x, originalPosition.y, Target.position.z);
 
-        Debug.Log(_timeWalked);
-
         this.gameObject.transform.position = new Vector3(
             Mathf.Lerp(originalPosition.x, newPosition.x, _timeWalked / 500f),
             originalPosition.y,
