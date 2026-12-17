@@ -2077,6 +2077,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 65
       objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 1985444448970731482, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_Name
       value: Cage (18)
@@ -2121,6 +2133,10 @@ PrefabInstance:
       propertyPath: m_ScaleInLightmap
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 4068018618390153041, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c9a54df44f6c0544b83b50ae5c17dd8a, type: 2}
     - target: {fileID: 4603407602969486469, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 65
@@ -2198,12 +2214,10 @@ PrefabInstance:
       value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
 --- !u!4 &52815301 stripped
 Transform:
@@ -2465,6 +2479,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 65
       objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 1985444448970731482, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_Name
       value: Cage (16)
@@ -2509,6 +2535,10 @@ PrefabInstance:
       propertyPath: m_ScaleInLightmap
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 4068018618390153041, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 678b9bcb6e7320e448d36b420e7f0375, type: 2}
     - target: {fileID: 4603407602969486469, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 65
@@ -2586,12 +2616,10 @@ PrefabInstance:
       value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
 --- !u!4 &113429196 stripped
 Transform:
@@ -2892,6 +2920,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 65
       objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 1985444448970731482, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_Name
       value: Cage (16)
@@ -2936,6 +2976,10 @@ PrefabInstance:
       propertyPath: m_ScaleInLightmap
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 4068018618390153041, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fe78c1ad8ee304d49b08634ce3c75890, type: 2}
     - target: {fileID: 4603407602969486469, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 65
@@ -3013,12 +3057,10 @@ PrefabInstance:
       value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
 --- !u!4 &194822980 stripped
 Transform:
@@ -3587,6 +3629,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 65
       objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 1985444448970731482, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_Name
       value: Cage (18)
@@ -3631,6 +3685,10 @@ PrefabInstance:
       propertyPath: m_ScaleInLightmap
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 4068018618390153041, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fa1af0e6b04b8ed41aba5b6a2ffa55ee, type: 2}
     - target: {fileID: 4603407602969486469, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 65
@@ -3708,12 +3766,10 @@ PrefabInstance:
       value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
 --- !u!4 &256434146 stripped
 Transform:
@@ -4623,6 +4679,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 65
       objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 1985444448970731482, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_Name
       value: Cage
@@ -4667,6 +4735,10 @@ PrefabInstance:
       propertyPath: m_ScaleInLightmap
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 4068018618390153041, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 22399ba0f9749a74ca3b8814051a05ce, type: 2}
     - target: {fileID: 4603407602969486469, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 65
@@ -4744,12 +4816,10 @@ PrefabInstance:
       value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
 --- !u!4 &445285673 stripped
 Transform:
@@ -5755,6 +5825,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 65
       objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 1985444448970731482, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_Name
       value: Cage (18)
@@ -5799,6 +5881,10 @@ PrefabInstance:
       propertyPath: m_ScaleInLightmap
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 4068018618390153041, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: aa0527891720c844f93bdf3cf7ab6732, type: 2}
     - target: {fileID: 4603407602969486469, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 65
@@ -5876,12 +5962,10 @@ PrefabInstance:
       value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
 --- !u!4 &599821409 stripped
 Transform:
@@ -14493,6 +14577,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 65
       objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 1985444448970731482, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_Name
       value: Cage
@@ -14537,6 +14633,10 @@ PrefabInstance:
       propertyPath: m_ScaleInLightmap
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 4068018618390153041, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ba17fecabe0e09d47adac0407eeb2412, type: 2}
     - target: {fileID: 4603407602969486469, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 65
@@ -14614,12 +14714,10 @@ PrefabInstance:
       value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
 --- !u!4 &1408526071 stripped
 Transform:
@@ -14972,6 +15070,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 65
       objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 1985444448970731482, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_Name
       value: Cage (16)
@@ -15016,6 +15126,10 @@ PrefabInstance:
       propertyPath: m_ScaleInLightmap
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 4068018618390153041, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d569eb1c10727c948a0dc05925b13db2, type: 2}
     - target: {fileID: 4603407602969486469, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 65
@@ -15093,12 +15207,10 @@ PrefabInstance:
       value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
 --- !u!4 &1524091390 stripped
 Transform:
@@ -16730,6 +16842,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 65
       objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1840288562012084193, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 1985444448970731482, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_Name
       value: Cage
@@ -16774,6 +16898,10 @@ PrefabInstance:
       propertyPath: m_ScaleInLightmap
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 4068018618390153041, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f80a75ab032ff5c4b9494f56479c615c, type: 2}
     - target: {fileID: 4603407602969486469, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 65
@@ -16851,12 +16979,10 @@ PrefabInstance:
       value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5814432889397750939, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 17101a4e261180e499b067d87cd4f9c7, type: 3}
 --- !u!4 &1862468808 stripped
 Transform:
