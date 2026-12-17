@@ -106,6 +106,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c1c26b6bc97b415185f421294773e62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OwnerBehavior
+  boxCollider: {fileID: 0}
+  interactWith: {fileID: 0}
+  Target: {fileID: 0}
+  _animator: {fileID: 9135944357122026501}
+  StartLerp: 0
+  Step: 0.2
 --- !u!136 &8801033890079641217
 CapsuleCollider:
   m_ObjectHideFlags: 0
