@@ -9665,7 +9665,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 462479246540179872, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.65095004
+      value: -0.65095
       objectReference: {fileID: 0}
     - target: {fileID: 462479246540179872, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
       propertyPath: m_LocalPosition.y
@@ -9718,22 +9718,6 @@ PrefabInstance:
     - target: {fileID: 3699879204678197323, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 65
-      objectReference: {fileID: 0}
-    - target: {fileID: 6609367577268550530, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 115.299995
-      objectReference: {fileID: 0}
-    - target: {fileID: 6609367577268550530, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 116.414116
-      objectReference: {fileID: 0}
-    - target: {fileID: 6609367577268550530, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 14.152729
-      objectReference: {fileID: 0}
-    - target: {fileID: 6609367577268550530, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7066759879500257428, guid: bc903d51bc189f64692966fe10d669ab, type: 3}
       propertyPath: m_ReceiveGI
